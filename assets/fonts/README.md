@@ -3,11 +3,16 @@
 Three open-licence families, self-hosted so no request ever leaves
 a-lancho.github.io:
 
-| Role    | Family        | Licence         |
-|---------|---------------|-----------------|
-| Display | Newsreader    | SIL OFL 1.1     |
-| Body    | Public Sans   | SIL OFL 1.1     |
-| Mono    | IBM Plex Mono | SIL OFL 1.1     |
+| Role    | Family        | Licence     | Upstream project |
+|---------|---------------|-------------|------------------|
+| Display | Newsreader    | SIL OFL 1.1 | https://github.com/productiontype/Newsreader |
+| Body    | Public Sans   | SIL OFL 1.1 | https://github.com/uswds/public-sans |
+| Mono    | IBM Plex Mono | SIL OFL 1.1 | https://github.com/IBM/plex |
+
+`OFL.txt` is SIL's canonical licence text. Its opening lines are a
+template with `<Copyright Holder>` placeholders — that is how SIL
+publishes it. Each font's own copyright notice lives in its upstream
+project above.
 
 Run `./fetch-fonts.sh` from the repo root to download them here, along
 with `OFL.txt`. Until then the site falls back to Palatino, the system
