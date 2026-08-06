@@ -24,5 +24,10 @@ get "https://cdn.jsdelivr.net/fontsource/fonts/ibm-plex-mono@latest/latin-400-no
     "ibm-plex-mono-regular.woff2"
 
 echo
+echo "Fetching the Open Font License text …"
+curl -fsSL "https://openfontlicense.org/documents/OFL.txt" -o assets/fonts/OFL.txt \
+  || echo "  could not fetch OFL.txt — see assets/fonts/README.md"
+
+echo
 echo "Done. Files are served from your own domain — nothing is requested at runtime."
 ls -la assets/fonts/*.woff2
