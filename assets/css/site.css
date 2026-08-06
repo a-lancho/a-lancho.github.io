@@ -764,3 +764,16 @@ ul { margin: 0; padding: 0; list-style: none; }
   body { color: #000; }
   .research { background: none; }
 }
+
+/* Deep links from the home page honors list */
+.pub-item[id] { scroll-margin-top: 1.5rem; }
+
+.pub-item:target {
+  background: var(--tint);
+  box-shadow: -0.75rem 0 0 var(--tint), 0.75rem 0 0 var(--tint);
+}
+
+.bio a { color: var(--ink); text-decoration-color: var(--rule); }
+.bio a:hover { text-decoration-color: var(--blue); }
+.honors a { color: var(--ink); text-decoration-color: var(--rule); }
+.honors a:hover { text-decoration-color: var(--blue); }
