@@ -298,6 +298,44 @@ ul { margin: 0; padding: 0; list-style: none; }
 }
 
 /* --------------------------------------------------------------------------
+   Short bio
+   -------------------------------------------------------------------------- */
+
+.bio__inner { padding-bottom: clamp(2.5rem, 5vw, 3.5rem); }
+
+.bio p {
+  margin: 0 0 0.875rem;
+  max-width: 66ch;
+}
+
+.bio p:last-of-type { margin-bottom: 0; }
+
+.honors {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+  max-width: 66ch;
+}
+
+.honors li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5625rem;
+  font-size: var(--step--1);
+  line-height: 1.5;
+}
+
+.honors svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  margin-top: 2px;
+  color: var(--blue);
+}
+
+.honors .where { color: var(--muted); }
+
+/* --------------------------------------------------------------------------
    Research
    -------------------------------------------------------------------------- */
 
