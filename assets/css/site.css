@@ -134,31 +134,58 @@ ul { margin: 0; padding: 0; list-style: none; }
 .skip-link:focus { left: 0; }
 
 /* --------------------------------------------------------------------------
-   Composition mark — the signature.
-   Top row carries one cell per item; each row below merges them.
-   Purely decorative wherever it does not encode a count.
+   The signature: chaos → network → signal.
+   44 nodes carry three sets of coordinates in CSS custom properties;
+   one shared keyframe block reads them. No JavaScript.
    -------------------------------------------------------------------------- */
 
-.mark {
-  display: grid;
-  gap: 2px;
+.field {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.field > .shell { position: relative; z-index: 1; }
+
+.field__plot {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  max-width: 190px;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
 }
 
-.mark__row {
-  display: flex;
-  gap: 2px;
+.field__plot circle {
+  fill: var(--blue);
+  opacity: 0;
+  animation: pass 26s ease-in-out infinite;
 }
 
-.mark__row > i {
-  flex: 1 1 0;
-  height: 4px;
-  background: var(--blue);
-  display: block;
+.field__plot line {
+  stroke: var(--blue);
+  stroke-width: 1;
+  opacity: 0;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: wire 26s ease-in-out infinite;
 }
 
-.mark--sm { max-width: 120px; }
+@keyframes pass {
+  0%        { transform: translate(var(--sx), var(--sy)); opacity: 0; }
+  8%        { opacity: var(--o); }
+  26%, 50%  { transform: translate(0, 0); opacity: var(--o); }
+  62%, 80%  { transform: translate(var(--wx), var(--wy)); opacity: var(--o); }
+  92%, 100% { transform: translate(var(--ex), var(--ey)); opacity: 0; }
+}
+
+/* Wiring exists only while the network does, and clears before the morph. */
+@keyframes wire {
+  0%, 24%   { stroke-dashoffset: 1; opacity: 0; }
+  30%       { opacity: var(--eo); }
+  36%, 44%  { stroke-dashoffset: 0; opacity: var(--eo); }
+  50%, 100% { stroke-dashoffset: 1; opacity: 0; }
+}
 
 /* --------------------------------------------------------------------------
    Masthead
@@ -188,7 +215,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   text-transform: uppercase;
 }
 
-.wordmark svg { width: 18px; height: 18px; flex: none; }
+.wordmark svg { width: 21px; height: 21px; flex: none; color: var(--blue); }
 
 .nav {
   display: flex;
@@ -249,7 +276,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   max-width: 34ch;
 }
 
-.hero .mark { margin-block: 1.75rem; }
+.hero__name + .hero__role { margin-top: 1.75rem; }
 
 .hero__role {
   font-size: var(--step-0);
@@ -348,8 +375,6 @@ ul { margin: 0; padding: 0; list-style: none; }
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
   gap: clamp(1.75rem, 4vw, 2.75rem);
 }
-
-.area__mark { margin-bottom: 0.875rem; max-width: 84px; }
 
 .area h3 {
   font-size: var(--step-1);
@@ -539,11 +564,13 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 .pub-section__head {
   display: flex;
-  align-items: flex-end;
+  align-items: baseline;
   justify-content: space-between;
   gap: 1rem 2rem;
   flex-wrap: wrap;
   margin-bottom: 1rem;
+  padding-bottom: 0.625rem;
+  border-bottom: 2px solid var(--blue);
 }
 
 .pub-section h2 {
@@ -553,10 +580,11 @@ ul { margin: 0; padding: 0; list-style: none; }
   scroll-margin-top: 1.5rem;
 }
 
-.pub-section .mark {
-  max-width: 300px;
-  flex: 1 1 200px;
-  margin-bottom: 0.4375rem;
+.pub-section__count {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
 }
 
 /* Entries — two rows: title line, then authors */
@@ -739,20 +767,13 @@ ul { margin: 0; padding: 0; list-style: none; }
    Motion — one orchestrated moment on load, and nothing else
    -------------------------------------------------------------------------- */
 
-@media (prefers-reduced-motion: no-preference) {
-  .hero .mark__row > i {
-    transform: scaleX(0);
-    transform-origin: left;
-    animation: cell-in 0.42s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+@media (prefers-reduced-motion: reduce) {
+  .field__plot circle {
+    animation: none;
+    opacity: var(--o);
+    transform: translate(var(--wx), var(--wy));
   }
-
-  .hero .mark__row:nth-child(1) > i { animation-delay: 0.10s; }
-  .hero .mark__row:nth-child(2) > i { animation-delay: 0.22s; }
-  .hero .mark__row:nth-child(3) > i { animation-delay: 0.34s; }
-}
-
-@keyframes cell-in {
-  to { transform: scaleX(1); }
+  .field__plot line { animation: none; opacity: 0; }
 }
 
 /* --------------------------------------------------------------------------
