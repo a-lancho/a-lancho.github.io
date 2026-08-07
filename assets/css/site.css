@@ -135,7 +135,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 /* --------------------------------------------------------------------------
    The signature: chaos → network → signal.
-   31 nodes carry three sets of coordinates in CSS custom properties;
+   32 nodes carry three sets of coordinates in CSS custom properties;
    one shared keyframe block reads them. No JavaScript.
    -------------------------------------------------------------------------- */
 
@@ -330,17 +330,19 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 .bio__inner {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 380px);
-  gap: clamp(2rem, 5vw, 3.5rem);
-  align-items: center;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: start;
   padding-bottom: clamp(2.5rem, 5vw, 3.5rem);
 }
 
-/* The animation sits beside the prose, never behind it. */
+/* The animation sits beside the prose, never behind it.
+   Aligned to the top of the text, not centred against it. */
 .bio__figure {
   position: relative;
   aspect-ratio: 4 / 3;
   width: 100%;
+  margin-top: -0.75rem;
 }
 
 .bio__figure .field__plot { position: absolute; inset: 0; }
@@ -752,7 +754,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 @media (max-width: 860px) {
   .bio__inner { grid-template-columns: 1fr; }
-  .bio__figure { aspect-ratio: 16 / 9; max-width: 460px; }
+  .bio__figure { aspect-ratio: 3 / 2; max-width: 520px; margin-top: 0.5rem; }
 }
 
 @media (max-width: 720px) {
