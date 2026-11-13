@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Guía de configuración y uso para Kipchoge: primera conexión, claves SSH, entornos, GPU y almacenamiento. Español / English.">
+<meta name="color-scheme" content="light">
+<title>Guía de configuración y uso para Kipchoge</title>
+<style>
+:root{--ink:#303234;--muted:#626a70;--blue:#28668f;--line:#dfe4e8;--pale:#f5f8fa;--green:#326c55;--warm:#faf7f1;--warm-line:#d9c5a4;color-scheme:light}
+*{box-sizing:border-box}html{scroll-padding-top:24px}body{margin:0;background:#fff;color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}main{width:min(100% - 40px,720px);margin:54px auto 72px}h1{font-size:32px;line-height:1.22;font-weight:550;letter-spacing:-.7px;margin:0 0 23px}h2{font-size:23px;line-height:1.3;font-weight:550;letter-spacing:-.25px;margin:0 0 17px}h3{font-size:16px;font-weight:600;line-height:1.4;margin:25px 0 10px}p{margin:0 0 17px}a{color:var(--blue);text-underline-offset:3px}a:hover{text-decoration:underline}button,input{font:inherit}button{cursor:pointer}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline-offset:4px}.eyebrow{font-size:12px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin-bottom:13px}.intro{max-width:690px}.subtle{color:var(--muted);font-size:14px}nav{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:13px;margin:23px 0 30px;padding-bottom:18px;border-bottom:1px solid var(--line)}nav a{text-decoration:none;padding:4px 0}section{scroll-margin-top:24px;margin-top:38px}.number{color:var(--muted);font-variant-numeric:tabular-nums;margin-right:8px}.setup{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px;padding:17px 0 18px;border-bottom:1px solid var(--line)}.setup label{font-weight:550}.setup input{border:1px solid #aab9c3;border-radius:4px;padding:8px 11px;width:180px;max-width:100%;color:var(--ink);background:#fff}.setup p{margin:0;flex-basis:100%;font-size:12px;color:var(--muted)}.cmd{background:var(--pale);border:1px solid var(--line);border-radius:5px;margin:16px 0 19px;min-width:0;overflow:hidden}.cmd-head{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:7px 13px;font-size:12px;color:var(--muted)}.copy{background:#fff;border:1px solid #b7c4cd;border-radius:4px;color:var(--blue);padding:4px 10px;min-height:32px;font-size:12px}.copy:hover{border-color:var(--blue)}pre{margin:0;padding:15px 16px;overflow:auto;font:13px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace;tab-size:2}code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.87em}pre code{font:inherit}p code,li code{background:#f2f5f7;padding:2px 4px;border-radius:3px;overflow-wrap:anywhere}.note{border-left:2px solid #b6c9d7;padding:1px 0 1px 17px;margin:22px 0;font-size:14px}.note p:last-child{margin-bottom:0}.note.warm{border-color:var(--warm-line)}.checklist{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0 17px;margin-top:28px}.checklist-header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:14px;margin-bottom:12px}.checklist output{font-size:12px;color:var(--muted)}.checklist label{display:flex;align-items:start;gap:10px;font-size:14px;padding:5px 0;cursor:pointer}.checklist input{accent-color:var(--blue);width:16px;height:16px;margin-top:4px;flex-shrink:0}.checklist label:has(input:checked){color:var(--green)}details{border-left:2px solid #d6dfe5;padding-left:17px;margin:22px 0;font-size:14px}summary{cursor:pointer;color:var(--blue);padding:3px 0}details[open] summary{margin-bottom:13px}details p:last-child{margin-bottom:0}ul,ol{padding-left:23px;margin:0 0 18px}li{margin-bottom:8px}.rules{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px}.rule{border-top:1px solid var(--line);padding-top:13px}.rule h3{margin:0 0 8px}.rule p{font-size:14px;margin:0}.table-wrap{overflow:auto;margin:18px 0}table{border-collapse:collapse;width:100%;font-size:14px;text-align:left}th{font-weight:550}td,th{padding:11px 10px 11px 0;border-bottom:1px solid var(--line);vertical-align:top}td:first-child{white-space:nowrap}footer{border-top:1px solid var(--line);margin-top:38px;padding-top:20px;color:var(--muted);font-size:12px}.skip{position:absolute;top:-100px;background:#fff;padding:8px 12px;z-index:2}.skip:focus{top:10px}.status{min-height:1.6em;color:var(--green);font-size:12px;margin:4px 0}.noscript{border-left:2px solid var(--warm-line);padding-left:16px;font-size:14px}
+@media(max-width:850px){main{width:min(100% - 36px,680px);margin-top:32px}h1{font-size:29px}}@media(max-width:520px){.rules{grid-template-columns:1fr;gap:17px}nav{gap:5px 17px}.setup{align-items:flex-start}.setup input{width:100%}pre{font-size:12px;padding:13px}.cmd-head{padding:7px 11px}h2{font-size:22px}.checklist-header{align-items:flex-start}td,th{font-size:13px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}@media print{main{width:100%;margin:0}body{font-size:11pt}h1{font-size:24pt}h2{font-size:16pt;break-after:avoid}nav,.setup,.copy,.skip,.status,.checklist{display:none}.cmd,.note,.rule{break-inside:avoid}pre{white-space:pre-wrap;overflow-wrap:anywhere}a{color:inherit}footer{font-size:9pt}}
+[hidden]{display:none!important}.languages{display:flex;justify-content:flex-end;gap:14px;margin-bottom:23px;font-size:13px}.languages button{border:0;border-bottom:1px solid transparent;padding:5px 0;background:none;color:var(--muted);min-height:32px}.languages button[aria-pressed="true"]{color:var(--blue);border-bottom-color:var(--blue)}.setup{margin-top:24px}.setup input{border-color:#7c8a94}.copy{border-color:#8697a3}@media(pointer:coarse){.copy,.languages button{min-height:44px}nav a{display:inline-block;min-height:44px;padding-top:10px;padding-bottom:10px}}@media print{.languages{display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#kipchoge-guide" data-ui="skip">Saltar al contenido</a>
+<main id="kipchoge-guide" lang="es">
+<header>
+<div class="languages" role="group" aria-label="Idioma / Language">
+<button type="button" data-set-lang="es" lang="es" aria-pressed="true">Español</button>
+<button type="button" data-set-lang="en" lang="en" aria-pressed="false">English</button>
+</div>
+<h1 data-ui="title">Guía de configuración y uso para Kipchoge</h1>
+<p data-ui="intro">Cómo acceder a tu cuenta, preparar tus proyectos y trabajar con los recursos compartidos.</p>
+</header>
+<div class="setup">
+<label for="username" data-ui="userLabel">Tu usuario</label><input id="username" type="text" placeholder="tu_usuario" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="31" aria-describedby="user-help user-error">
+<p id="user-help" data-ui="userHelp">Opcional: adapta los comandos a tu cuenta. No se guarda ni se envía. Si lo dejas vacío, sustituye tu_usuario en los ejemplos.</p>
+<p id="user-error" role="status"></p>
+</div>
+<noscript><style>[data-language][hidden]{display:block!important}.languages{display:none!important}</style><p class="noscript">Sin JavaScript se muestran las dos versiones. / Without JavaScript, both language versions are shown.</p></noscript>
+<article data-language="es" lang="es">
+<nav aria-label="Secciones de la guía"><a href="#primera-es">Primera conexión</a><a href="#ssh-es">Claves SSH</a><a href="#practicas-es">Buenas prácticas</a><a href="#vscode-es">VS Code</a><a href="#datos-es">Almacenamiento</a><a href="#ayuda-es">Ayuda</a></nav>
+<section id="primera-es" aria-labelledby="primera-title-es">
+<h2 id="primera-title-es"><span class="number">1.</span>Qué hacer en tu primera conexión</h2>
+<p>Se te proporcionará un usuario y una contraseña temporal. Abre Terminal en macOS o Linux, o PowerShell en Windows, desde la red o el acceso remoto que se te haya indicado:</p>
+<div class="cmd"><div class="cmd-head"><span>En tu ordenador</span><button class="copy" type="button">Copiar</button></div><pre><code data-template="ssh {user}@kipchoge.tsc.uc3m.es">ssh tu_usuario@kipchoge.tsc.uc3m.es</code></pre></div>
+<p>Esta primera conexión ya utiliza SSH, pero te identificas con usuario y contraseña. Todavía no necesitas generar una clave.</p>
+<p>Antes de aceptar la primera conexión, comprueba la huella del servidor con la que se te haya proporcionado. Introduce la contraseña temporal cuando se solicite: <strong>no aparecerán caracteres al escribir</strong>.</p>
+<p>Completa el cambio obligatorio de contraseña y elige una propia. Si la conexión se cierra al terminar, vuelve a entrar con la nueva. Si no te pide cambiarla, ejecuta:</p>
+<div class="cmd"><div class="cmd-head"><span>En Kipchoge</span><button class="copy" type="button">Copiar</button></div><pre><code>passwd</code></pre></div>
+<p>La contraseña es personal: no la compartas ni la guardes en código o repositorios.</p>
+<details><summary>Si no puedes entrar o aparece un aviso de clave cambiada</summary><p>Comprueba el usuario, la red y el nombre del servidor. Si SSH avisa de que ha cambiado la clave del servidor, solicita que se compruebe antes de continuar. No ignores el aviso ni borres la entrada de <code>known_hosts</code> para saltártelo.</p></details>
+</section>
+<section id="ssh-es" aria-labelledby="ssh-title-es">
+<h2 id="ssh-title-es"><span class="number">2.</span>Cómo conectarte con una clave SSH</h2>
+<p>Después del primer acceso, prepara una clave para las siguientes conexiones. Genérala en <strong>tu ordenador, no en Kipchoge</strong>. Si ya tienes una adecuada, puedes reutilizarla sin sobrescribirla.</p>
+<div class="cmd"><div class="cmd-head"><span>En tu ordenador</span><button class="copy" type="button">Copiar</button></div><pre><code>ssh-keygen -t ed25519</code></pre></div>
+<p>Elige una frase de paso para proteger la clave privada <strong>(puedes dejarla vacía si lo prefieres)</strong>. Sin ella, quien obtenga el archivo privado podría usarlo para autenticarse; es especialmente importante proteger el ordenador y las copias de la clave.</p>
+<p>El comando crea dos archivos: <code>id_ed25519</code>, que es privado y se queda contigo, e <code>id_ed25519.pub</code>, que es público.</p>
+<p><strong>Envía únicamente el archivo <code>.pub</code></strong> por correo o Slack, indicando tu usuario. Se añadirá a tu cuenta y se te avisará cuando esté listo. Nunca se debe enviar la clave privada ni su frase de paso.</p>
+<p>Si aceptaste el nombre y la ubicación predeterminados, conéctate así:</p>
+<div class="cmd"><div class="cmd-head"><span>En tu ordenador · cuando se confirme que la clave está instalada</span><button class="copy" type="button">Copiar</button></div><pre><code data-template="ssh {user}@kipchoge.tsc.uc3m.es">ssh tu_usuario@kipchoge.tsc.uc3m.es</code></pre></div>
+<p>Si guardaste la clave en otra ubicación, indícala con <code>ssh -i /ruta/a/tu/clave usuario@kipchoge.tsc.uc3m.es</code>. La frase de paso, si se solicita, protege la clave de tu ordenador; no es la contraseña de tu cuenta en Kipchoge.</p>
+<details><summary>Cómo comprobar que estás entrando con la clave</summary><p>Prueba en una segunda terminal antes de cerrar la primera. Con <code>ssh -v usuario@kipchoge.tsc.uc3m.es</code> puedes ver el método de autenticación; si funciona con clave, aparecerá <code>publickey</code> en la confirmación de autenticación. Si te pide la contraseña de la cuenta, puede estar recurriendo al acceso con contraseña: solicita una revisión.</p></details>
+</section>
+<section id="practicas-es" aria-labelledby="practicas-title-es">
+<h2 id="practicas-title-es"><span class="number">3.</span>Buenas prácticas</h2>
+<h3>Un entorno por proyecto</h3>
+<p>Se recomienda separar las dependencias de cada proyecto con un entorno virtual de Python o un entorno Conda. Actívalo antes de instalar paquetes o ejecutar experimentos, y guarda las versiones y los parámetros que utilices.</p>
+<details open><summary>Ejemplo con venv</summary><div class="cmd"><div class="cmd-head"><span>En Kipchoge</span><button class="copy" type="button">Copiar</button></div><pre><code>mkdir -p ~/proyectos/mi-proyecto
+cd ~/proyectos/mi-proyecto
+python3 -m venv .venv
+source .venv/bin/activate</code></pre></div></details>
+<details><summary>Alternativa con Conda, si ya lo tienes disponible</summary><div class="cmd"><div class="cmd-head"><span>En Kipchoge</span><button class="copy" type="button">Copiar</button></div><pre><code>conda create -n mi-proyecto python
+conda activate mi-proyecto</code></pre></div><p>Si tu proyecto necesita una versión concreta, especifícala al crear el entorno, por ejemplo con <code>python=X.Y</code>, sustituyendo <code>X.Y</code> por la versión requerida. Evita instalar las dependencias del proyecto en <code>base</code>.</p></details>
+<p>Si falta alguna herramienta, solicita que se revise. No uses <code>sudo pip</code>, no cambies el Python global y no instales controladores NVIDIA o CUDA por tu cuenta. Si utilizas Codex o Claude Code, revisa también el entorno y los comandos propuestos antes de ejecutarlos.</p>
+<h3>Cómo saber si una GPU está libre</h3>
+<p>Antes de lanzar un trabajo, consulta el estado:</p>
+<div class="cmd"><div class="cmd-head"><span>En Kipchoge</span><button class="copy" type="button">Copiar</button></div><pre><code>nvidia-smi</code></pre></div>
+<p>Revisa la memoria ocupada, <code>GPU-Util</code> y la tabla de procesos. Una utilización del 0 % no significa que la GPU esté disponible: puede haber un trabajo entre pasos, memoria reservada o una reserva acordada. Coordínate en <strong>#kipchoge</strong> antes de usarla.</p>
+<h3>Cómo estimar los recursos que necesitas</h3>
+<ol><li><strong>Empieza con una prueba pequeña.</strong> Usa el modelo, la precisión, el tamaño de entrada y el modo —entrenamiento o inferencia— de tu experimento.</li>
+<li><strong>Mide una ejecución representativa.</strong> En entrenamiento, incluye forward, backward y el paso del optimizador. La memoria de los pesos por sí sola no representa el consumo total.</li>
+<li><strong>Anota el pico de memoria y el tiempo.</strong> Ajusta el batch size y repite la medida. El consumo también cambia con la resolución o longitud de contexto y con el optimizador; no asumas una proporción exacta.</li>
+<li><strong>Deja margen y acuerda el uso.</strong> Si no cabe, reduce el batch o revisa el experimento antes de intentar ocupar más GPU.</li></ol>
+<details><summary>Medir el pico de memoria con PyTorch</summary><p>Si tu proyecto utiliza PyTorch, dentro del mismo proceso puedes reiniciar los contadores con <code>torch.cuda.reset_peak_memory_stats()</code> antes de la prueba y consultar después <code>torch.cuda.max_memory_allocated()</code> y <code>torch.cuda.max_memory_reserved()</code>, en bytes. Sincroniza con <code>torch.cuda.synchronize()</code> antes de medir tiempos o leer el resultado final.</p><p>Estas medidas describen el asignador de PyTorch, no toda la memoria usada fuera de él. Contrástalas con el estado del dispositivo; las consultas puntuales de <code>nvidia-smi</code> pueden perder picos breves.</p></details>
+<h3>Trabajos largos con tmux</h3>
+<p>Se recomienda <code>tmux</code> para mantener una consola en Kipchoge aunque se cierre la conexión SSH. Crea una sesión:</p>
+<div class="cmd"><div class="cmd-head"><span>En Kipchoge</span><button class="copy" type="button">Copiar</button></div><pre><code>tmux new -s trabajo</code></pre></div>
+<p>Dentro de ella, activa tu entorno y ejecuta el programa. Para dejar la sesión en segundo plano sin detenerlo, pulsa <strong>Ctrl+B</strong>, suelta las teclas y pulsa <strong>D</strong>. Después puedes salir de SSH. Tras volver a conectarte, recupera la sesión:</p>
+<div class="cmd"><div class="cmd-head"><span>En Kipchoge</span><button class="copy" type="button">Copiar</button></div><pre><code>tmux attach -t trabajo</code></pre></div>
+<p><code>tmux ls</code> muestra tus sesiones. Cuando el programa haya terminado, <code>exit</code> cierra esa consola. Una sesión de tmux no reserva una GPU ni protege frente a un reinicio. Detén solo tus procesos y no reinicies el servidor.</p>
+<details><summary>Alternativa con screen</summary><p>Si está disponible, también puede usarse <code>screen -S trabajo</code>. Para dejarlo en segundo plano, pulsa Ctrl+A, suelta y pulsa D. Vuelve con <code>screen -r trabajo</code>. Si no está instalado, solicita que se revise antes de instalar herramientas del sistema.</p></details>
+</section>
+<section id="vscode-es" aria-labelledby="vscode-title-es">
+<h2 id="vscode-title-es"><span class="number">4.</span>Si usas VS Code</h2>
+<p>Puedes trabajar con el editor que prefieras. Si usas VS Code, instala en tu ordenador la extensión oficial <strong>Remote – SSH</strong>.</p>
+<p>Abre la paleta de comandos, elige <strong>Remote-SSH: Connect to Host…</strong> y utiliza tu conexión a Kipchoge. Abre la carpeta remota de tu proyecto y selecciona su intérprete Python, por ejemplo <code>.venv/bin/python</code> o el de tu entorno Conda.</p>
+<p>Comprueba que la terminal está en Kipchoge y que el entorno correcto está activo antes de ejecutar.</p>
+</section>
+<section id="datos-es" aria-labelledby="datos-title-es">
+<h2 id="datos-title-es"><span class="number">5.</span>Guía de almacenamiento de datos</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">Ubicación</th><th scope="col">Para qué usarla</th></tr></thead><tbody><tr><td><code>~</code></td><td>Tu carpeta personal: código, configuración y entornos propios.</td></tr><tr><td><code>/mnt/shared</code></td><td>Datos y proyectos compartidos, dentro de la carpeta que se te haya asignado.</td></tr></tbody></table></div>
+<p>Consulta el espacio antes de descargar datasets o generar checkpoints. Desde la carpeta de tu proyecto:</p>
+<div class="cmd"><div class="cmd-head"><span>En Kipchoge</span><button class="copy" type="button">Copiar</button></div><pre><code>df -h . /mnt/shared
+du -sh .</code></pre></div>
+<p>Evita duplicar datasets grandes y acuerda qué checkpoints necesitas conservar. No borres ni cambies permisos de datos ajenos. No des por hecho que tu home tiene backup: solicita confirmación de dónde guardar los resultados importantes y qué cobertura tienen.</p>
+<details><summary>Si faltan archivos o tienes un problema de permisos</summary><p>Detén las escrituras en esa ruta y solicita una revisión. Puede ser un montaje o un permiso. No intentes resolverlo con <code>chmod -R</code>, <code>chown -R</code> o permisos <code>777</code>.</p></details>
+</section>
+<section id="ayuda-es" aria-labelledby="ayuda-title-es"><h2 id="ayuda-title-es"><span class="number">6.</span>¿Necesitas ayuda?</h2><p>Se puede solicitar ayuda por correo o en el canal <strong>#kipchoge</strong> de Slack.</p></section>
+</article>
+<article data-language="en" lang="en" hidden>
+<nav aria-label="Guide sections"><a href="#first-en">First connection</a><a href="#ssh-en">SSH keys</a><a href="#practices-en">Good practices</a><a href="#vscode-en">VS Code</a><a href="#storage-en">Storage</a><a href="#help-en">Help</a></nav>
+<section id="first-en" aria-labelledby="first-title-en">
+<h2 id="first-title-en"><span class="number">1.</span>What to do on your first connection</h2>
+<p>I will give you a username and a temporary password. Open Terminal on macOS or Linux, or PowerShell on Windows, using the network or remote access I have indicated:</p>
+<div class="cmd"><div class="cmd-head"><span>On your computer</span><button class="copy" type="button">Copy</button></div><pre><code data-template="ssh {user}@kipchoge.tsc.uc3m.es">ssh your_username@kipchoge.tsc.uc3m.es</code></pre></div>
+<p>This first connection already uses SSH, but you sign in with your username and password. You do not need to generate a key yet.</p>
+<p>Before accepting the first connection, check the server's host key fingerprint with me. Enter the temporary password when prompted: <strong>no characters will appear as you type</strong>.</p>
+<p>Complete the required password change and choose your own password. If the connection closes afterwards, reconnect with the new password. If you are not prompted to change it, run:</p>
+<div class="cmd"><div class="cmd-head"><span>On Kipchoge</span><button class="copy" type="button">Copy</button></div><pre><code>passwd</code></pre></div>
+<p>Keep your password private. Do not share it or store it in code or repositories.</p>
+<details><summary>If you cannot connect or see a host key change warning</summary><p>Check your username, network and server name. If SSH warns that the server key has changed, contact me before continuing. Do not ignore the warning or remove the <code>known_hosts</code> entry to bypass it.</p></details>
+</section>
+<section id="ssh-en" aria-labelledby="ssh-title-en">
+<h2 id="ssh-title-en"><span class="number">2.</span>How to connect with an SSH key</h2>
+<p>After your first login, prepare a key for future connections. Generate it on <strong>your computer, not on Kipchoge</strong>. If you already have a suitable key, you can reuse it without overwriting it.</p>
+<div class="cmd"><div class="cmd-head"><span>On your computer</span><button class="copy" type="button">Copy</button></div><pre><code>ssh-keygen -t ed25519</code></pre></div>
+<p>Choose a passphrase to protect the private key <strong>(you can leave it empty if you prefer)</strong>. Without one, anyone who obtains the private key file could use it to authenticate, so protecting your computer and key backups is especially important.</p>
+<p>The command creates two files: <code>id_ed25519</code>, which is private and stays with you, and <code>id_ed25519.pub</code>, which is public.</p>
+<p><strong>Send me only the <code>.pub</code> file</strong> by email or Slack, including your username. I will add it to your account and let you know when it is ready. Never send me your private key or its passphrase.</p>
+<p>If you accepted the default filename and location, connect with:</p>
+<div class="cmd"><div class="cmd-head"><span>On your computer · after I confirm the key is installed</span><button class="copy" type="button">Copy</button></div><pre><code data-template="ssh {user}@kipchoge.tsc.uc3m.es">ssh your_username@kipchoge.tsc.uc3m.es</code></pre></div>
+<p>If you saved the key elsewhere, specify it with <code>ssh -i /path/to/your/key username@kipchoge.tsc.uc3m.es</code>. The passphrase, if requested, protects the key on your computer; it is not your Kipchoge account password.</p>
+<details><summary>How to check that you are using the key</summary><p>Test in a second terminal before closing the first one. With <code>ssh -v username@kipchoge.tsc.uc3m.es</code> you can see the authentication method; a successful key login shows <code>publickey</code> in the authentication confirmation. If you are asked for your account password, SSH may be falling back to password authentication: contact me so we can check.</p></details>
+</section>
+<section id="practices-en" aria-labelledby="practices-title-en">
+<h2 id="practices-title-en"><span class="number">3.</span>Good practices</h2>
+<h3>One environment per project</h3>
+<p>I recommend keeping each project's dependencies in a Python virtual environment or a Conda environment. Activate it before installing packages or running experiments, and record the versions and parameters you use.</p>
+<details open><summary>Example with venv</summary><div class="cmd"><div class="cmd-head"><span>On Kipchoge</span><button class="copy" type="button">Copy</button></div><pre><code>mkdir -p ~/projects/my-project
+cd ~/projects/my-project
+python3 -m venv .venv
+source .venv/bin/activate</code></pre></div></details>
+<details><summary>Alternative with Conda, if it is already available</summary><div class="cmd"><div class="cmd-head"><span>On Kipchoge</span><button class="copy" type="button">Copy</button></div><pre><code>conda create -n my-project python
+conda activate my-project</code></pre></div><p>If your project needs a specific version, specify it when creating the environment, for example with <code>python=X.Y</code>, replacing <code>X.Y</code> with the required version. Avoid installing project dependencies in <code>base</code>.</p></details>
+<p>If a tool is missing, contact me. Do not use <code>sudo pip</code>, change the system Python, or install NVIDIA drivers or CUDA yourself. If you use Codex or Claude Code, also review the environment and proposed commands before running them.</p>
+<h3>How to check whether a GPU is available</h3>
+<p>Before launching a job, check the current state:</p>
+<div class="cmd"><div class="cmd-head"><span>On Kipchoge</span><button class="copy" type="button">Copy</button></div><pre><code>nvidia-smi</code></pre></div>
+<p>Check memory usage, <code>GPU-Util</code> and the process table. A utilisation of 0% does not mean the GPU is available: a job may be between steps, memory may be reserved, or someone may have booked it. Coordinate in <strong>#kipchoge</strong> before using it.</p>
+<h3>How to estimate the resources you need</h3>
+<ol><li><strong>Start with a small test.</strong> Use your experiment's model, precision, input size and mode —training or inference.</li>
+<li><strong>Measure a representative run.</strong> For training, include the forward pass, backward pass and optimiser step. Model weights alone do not represent total memory usage.</li>
+<li><strong>Record peak memory and runtime.</strong> Adjust the batch size and measure again. Usage also changes with resolution or context length and the optimiser; do not assume an exact scaling factor.</li>
+<li><strong>Leave headroom and agree on usage.</strong> If the job does not fit, reduce the batch size or review the experiment before trying to use more GPUs.</li></ol>
+<details><summary>If you use PyTorch</summary><p>In the same process, reset the counters with <code>torch.cuda.reset_peak_memory_stats()</code> before the test, then check <code>torch.cuda.max_memory_allocated()</code> and <code>torch.cuda.max_memory_reserved()</code>, in bytes. Synchronise with <code>torch.cuda.synchronize()</code> before measuring runtime or reading the final result.</p><p>These figures describe PyTorch's allocator, not all memory used outside it. Compare them with the device state; occasional <code>nvidia-smi</code> checks can miss short peaks.</p></details>
+<h3>Long jobs with tmux</h3>
+<p><code>tmux</code> is recommended to keep a terminal running on Kipchoge when the SSH connection closes. Create a session:</p>
+<div class="cmd"><div class="cmd-head"><span>On Kipchoge</span><button class="copy" type="button">Copy</button></div><pre><code>tmux new -s trabajo</code></pre></div>
+<p>Inside it, activate your environment and run the program. To detach without stopping it, press <strong>Ctrl+B</strong>, release the keys, then press <strong>D</strong>. You can then leave SSH. After reconnecting, recover the session:</p>
+<div class="cmd"><div class="cmd-head"><span>On Kipchoge</span><button class="copy" type="button">Copy</button></div><pre><code>tmux attach -t trabajo</code></pre></div>
+<p><code>tmux ls</code> lists your sessions. Once the program has finished, <code>exit</code> closes that terminal. A tmux session does not reserve a GPU or survive a reboot. Stop only your own processes and do not reboot the server.</p>
+<details><summary>Alternative with screen</summary><p>If available, <code>screen -S trabajo</code> can also be used. To detach, press Ctrl+A, release, then press D. Reattach with <code>screen -r trabajo</code>. If it is not installed, contact me before installing system tools.</p></details>
+</section>
+<section id="vscode-en" aria-labelledby="vscode-title-en">
+<h2 id="vscode-title-en"><span class="number">4.</span>If you use VS Code</h2>
+<p>You can use whichever editor you prefer. If you use VS Code, install the official <strong>Remote – SSH</strong> extension on your computer.</p>
+<p>Open the command palette, select <strong>Remote-SSH: Connect to Host…</strong> and use your Kipchoge connection. Open your remote project folder and select its Python interpreter, for example <code>.venv/bin/python</code> or the one from your Conda environment.</p>
+<p>Check that the terminal is running on Kipchoge and that the correct environment is active before running code.</p>
+</section>
+<section id="storage-en" aria-labelledby="storage-title-en">
+<h2 id="storage-title-en"><span class="number">5.</span>Data storage guide</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">Location</th><th scope="col">What to use it for</th></tr></thead><tbody><tr><td><code>~</code></td><td>Your personal directory: code, configuration and your own environments.</td></tr><tr><td><code>/mnt/shared</code></td><td>Shared data and projects, within the folder we have agreed on.</td></tr></tbody></table></div>
+<p>Check available space before downloading datasets or generating checkpoints. From your project directory:</p>
+<div class="cmd"><div class="cmd-head"><span>On Kipchoge</span><button class="copy" type="button">Copy</button></div><pre><code>df -h . /mnt/shared
+du -sh .</code></pre></div>
+<p>Avoid duplicating large datasets and agree on which checkpoints to keep. Do not delete or change permissions on other people's data. Do not assume your home directory is backed up: check with me where to keep important results and what backup coverage they have.</p>
+<details><summary>If files are missing or you have a permissions problem</summary><p>Stop writing to that location and contact me. It may be a mount or permission issue. Do not try to fix it with <code>chmod -R</code>, <code>chown -R</code> or <code>777</code> permissions.</p></details>
+</section>
+<section id="help-en" aria-labelledby="help-title-en"><h2 id="help-title-en"><span class="number">6.</span>Need help?</h2><p>Email me or write in the <strong>#kipchoge</strong> Slack channel.</p></section>
+</article>
+<p class="status" id="copy-status" role="status" aria-live="polite"></p>
+<footer><p data-ui="footer">Kipchoge · Noviembre de 2026</p><a href="#kipchoge-guide" data-ui="back">Volver al inicio ↑</a></footer>
+</main>
+<script>
+(() => {
+const root = document.getElementById('kipchoge-guide');
+const user = root.querySelector('#username');
+const error = root.querySelector('#user-error');
+const status = root.querySelector('#copy-status');
+const translations = {
+ es: {title:'Guía de configuración y uso para Kipchoge',intro:'Cómo acceder a tu cuenta, preparar tus proyectos y trabajar con los recursos compartidos.',skip:'Saltar al contenido',userLabel:'Tu usuario',userHelp:'Opcional: adapta los comandos a tu cuenta. No se guarda ni se envía. Si lo dejas vacío, sustituye tu_usuario en los ejemplos.',placeholder:'tu_usuario',invalid:'Usa tu nombre de cuenta: letras minúsculas, números, guion o guion bajo.',copy:'Copiar',copied:'Copiado',selected:'Seleccionado',copiedNotice:'Comando copiado. Comprueba en qué equipo debes ejecutarlo.',manualNotice:'Texto seleccionado. Usa Ctrl+C o ⌘C para copiarlo.',footer:'Kipchoge · Noviembre de 2026',back:'Volver al inicio ↑'},
+ en: {title:'Setup and usage guide for Kipchoge',intro:'How to access your account, prepare your projects and work with shared resources.',skip:'Skip to content',userLabel:'Your username',userHelp:'Optional: customise commands for your account. This is not stored or sent. If left blank, replace your_username in the examples.',placeholder:'your_username',invalid:'Use your account name: lowercase letters, numbers, hyphens or underscores.',copy:'Copy',copied:'Copied',selected:'Selected',copiedNotice:'Command copied. Check which computer you should run it on.',manualNotice:'Text selected. Use Ctrl+C or ⌘C to copy it.',footer:'Kipchoge · November 2026',back:'Back to top ↑'}
+};
+let language = 'es';
+function updateCommands() {
+ const value = user.value.trim();
+ const valid = !value || /^[a-z][a-z0-9_-]{0,30}$/.test(value);
+ user.setAttribute('aria-invalid', String(!valid));
+ error.textContent = valid ? '' : translations[language].invalid;
+ root.querySelectorAll('[data-template]').forEach(code => {
+  const lang = code.closest('[data-language]').dataset.language;
+  code.textContent = code.dataset.template.replaceAll('{user}', valid && value ? value : translations[lang].placeholder);
+ });
+}
+function setLanguage(next) {
+ if (!Object.prototype.hasOwnProperty.call(translations,next)) return;
+ language = next;
+ const words = translations[language];
+ root.lang = language;
+ document.documentElement.lang = language;
+ document.title = words.title;
+ root.querySelectorAll('[data-language]').forEach(article => {article.hidden = article.dataset.language !== language;});
+ root.querySelectorAll('[data-set-lang]').forEach(button => {button.setAttribute('aria-pressed', String(button.dataset.setLang === language));});
+ document.querySelectorAll('[data-ui]').forEach(element => {element.textContent = words[element.dataset.ui];});
+ user.placeholder = words.placeholder;
+ root.querySelectorAll('.copy').forEach(button => {
+  const lang = button.closest('[data-language]').dataset.language;
+  button.textContent = translations[lang].copy;
+ });
+ status.textContent = '';
+ updateCommands();
+}
+root.querySelectorAll('[data-set-lang]').forEach(button => button.addEventListener('click', () => setLanguage(button.dataset.setLang)));
+user.addEventListener('input', updateCommands);
+root.querySelectorAll('.copy').forEach(button => button.addEventListener('click', async () => {
+ const code = button.closest('.cmd').querySelector('code');
+ const lang = button.closest('[data-language]').dataset.language;
+ try {
+  if (!navigator.clipboard || !window.isSecureContext) throw new Error('clipboard unavailable');
+  await navigator.clipboard.writeText(code.textContent);
+  button.textContent = translations[lang].copied;
+  status.textContent = translations[language].copiedNotice;
+  setTimeout(() => {button.textContent = translations[lang].copy;}, 1800);
+ } catch {
+  const range = document.createRange(); range.selectNodeContents(code);
+  const selection = window.getSelection(); selection.removeAllRanges(); selection.addRange(range);
+  button.textContent = translations[lang].selected;
+  status.textContent = translations[language].manualNotice;
+ }
+}));
+setLanguage('es');
+})();
+</script>
+</body>
+</html>
